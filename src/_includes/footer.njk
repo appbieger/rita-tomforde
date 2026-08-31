@@ -24,7 +24,9 @@
         </div>
 
         <div class="footer-bottom">
-            <p class="copyright">&copy; {{ page.date.getFullYear() if page.date else "2026" }} {{ site.author }}. Alle Rechte vorbehalten.</p>
+            {# Festes Jahr statt page.date: das war das Datum der jeweiligen Quelldatei
+   und haette sich je Seite und bei jedem frischen Checkout aendern koennen. #}
+            <p class="copyright">&copy; 2026 {{ site.author }}. Alle Rechte vorbehalten.</p>
             <nav class="footer-nav" aria-label="Rechtliche Hinweise">
                 <ul>
                     <li><a href="{{ '/impressum/' | url }}">Impressum</a></li>

@@ -177,7 +177,13 @@
     border-left: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
     transform: translateX(100%);
-    transition: transform var(--transition-base);
+
+    /* visibility nimmt die Links im geschlossenen Zustand aus dem Tab-Fluss.
+       Ohne das landet die Tastatur-Navigation in einem unsichtbaren Menü. */
+    visibility: hidden;
+    transition:
+      transform var(--transition-base),
+      visibility var(--transition-base);
     overflow-y: auto;
 
     /* Ensure menu stays above overlay */
@@ -186,6 +192,7 @@
 
   .nav-menu.is-active {
     transform: translateX(0);
+    visibility: visible;
   }
 
   .nav-menu li {

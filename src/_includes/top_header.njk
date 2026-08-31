@@ -1,9 +1,16 @@
 {# ============================================================================
    Hero Section
+
+   Der Seitenname ist nur auf der Startseite die <h1>. Auf den Unterseiten
+   traegt deren eigene Ueberschrift die <h1>, sonst haette jede Seite zwei.
    ============================================================================ #}
 <section class="hero-header">
     <div class="hero-header-content">
+        {% if page.url == "/" %}
         <h1 class="hero-header-title">Rita Tomforde</h1>
+        {% else %}
+        <p class="hero-header-title">Rita Tomforde</p>
+        {% endif %}
         <p class="hero-header-subtitle">KÜNSTLERIN | MALEREI</p> 
     </div>
 </section>

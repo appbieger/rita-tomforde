@@ -138,7 +138,7 @@ title: Willkommen
                     {% endif %}
                 </div>
                 <div class="flyer-image-wrapper">
-                    <a href="{{ event.flyer.image | url }}" class="glightbox" data-title="{{ event.flyer.alt }}">
+                    <a href="{% imageUrl "src" + event.flyer.image %}" class="glightbox" data-title="{{ event.flyer.alt }}">
                         {% image "src" + event.flyer.image, event.flyer.alt %}
                     </a>
                 </div>
@@ -195,13 +195,17 @@ title: Willkommen
                     {% elif painting.description %}
                     {% set paintingDetails = painting.description %}
                     {% endif %}
+                    {# Der Lightbox-Link zeigt bewusst auf die groesste erzeugte Variante
+                       und nicht mehr auf das Original - das war bis zu 4,6 MB pro Klick. #}
+                    {% if painting.image.endsWith('.svg') %}
                     <a href="{{ painting.image | url }}" class="glightbox" data-gallery="paintings" data-title="{{ painting.title }}" data-description="{{ paintingDetails }}">
-                        {% if painting.image.endsWith('.svg') %}
                         <img src="{{ painting.image | url }}" alt="{{ painting.title }}" loading="lazy" class="gallery-item-image">
-                        {% else %}
-                        {% image "src" + painting.image, painting.title %}
-                        {% endif %}
                     </a>
+                    {% else %}
+                    <a href="{% imageUrl "src" + painting.image %}" class="glightbox" data-gallery="paintings" data-title="{{ painting.title }}" data-description="{{ paintingDetails }}">
+                        {% image "src" + painting.image, painting.title %}
+                    </a>
+                    {% endif %}
                     <div class="gallery-item-info">
                         <h3 class="gallery-item-title">{{ painting.title }}</h3>
                        

@@ -3,10 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ site.description }}">
+
+    {# Seitenbezogene Werte mit Rückfall auf die Angaben aus site.json.
+       Einzelne Seiten können description bzw. ogImage im Front Matter setzen. #}
+    {% set seitenTitel = (title + " | " + site.name) if title else site.name %}
+    {% set seitenText = description if description else site.description %}
+    {% set seitenUrl = site.url + page.url %}
+    {% set teilerBild = ogImage if ogImage else site.ogImage %}
+
+    <title>{{ seitenTitel }}</title>
+    <meta name="description" content="{{ seitenText }}">
     <meta name="author" content="{{ site.author }}">
-    <meta name="page-topic" content="{{ pageTopic | default(site.defaultPageTopic | default('Kunst, Malerei, Atelier')) }}">
-    <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+    {# Fehlerseiten gehoeren nicht in den Index und brauchen kein Canonical. #}
+    {% if noindex %}
+    <meta name="robots" content="noindex, follow">
+    {% else %}
+    <link rel="canonical" href="{{ seitenUrl }}">
+    {% endif %}
+
+    {# Vorschau beim Teilen per WhatsApp, Instagram, Facebook, Signal ... #}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="{{ seitenTitel }}">
+    <meta property="og:description" content="{{ seitenText }}">
+    <meta property="og:url" content="{{ seitenUrl }}">
+    <meta property="og:image" content="{{ site.url }}{% imageUrl "src" + teilerBild %}">
+    <meta property="og:image:alt" content="{{ site.ogImageAlt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seitenTitel }}">
+    <meta name="twitter:description" content="{{ seitenText }}">
+    <meta name="twitter:image" content="{{ site.url }}{% imageUrl "src" + teilerBild %}">
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">

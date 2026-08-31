@@ -1,0 +1,39 @@
+---
+layout: base.njk
+title: Seite nicht gefunden
+description: "Diese Seite existiert nicht. Zurück zur Galerie oder zum Kontakt von Rita Tomforde."
+permalink: /404.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+
+{# ============================================================================
+   404 - Seite nicht gefunden
+
+   GitHub Pages liefert diese Datei automatisch bei unbekannten Adressen aus.
+   Sie muss deshalb unter /404.html im Wurzelverzeichnis landen. Alle Pfade
+   hier sind absolut, weil die Seite unter beliebigen URLs ausgeliefert wird.
+   ============================================================================ #}
+<section id="fehler-404" class="content-section">
+    <div class="container">
+        <header class="section-header">
+            <h1 class="section-title">Seite nicht gefunden</h1>
+        </header>
+        <div class="section-content">
+
+            <p>Diese Seite gibt es nicht — oder nicht mehr. Möglicherweise hat sich die Adresse geändert oder es hat sich ein Tippfehler eingeschlichen.</p>
+
+            <p>Von hier aus kommen Sie weiter:</p>
+
+            <ul class="exhibitions-list">
+                <li><a href="{{ '/' | url }}">Zur Startseite</a></li>
+                <li><a href="{{ '/' | url }}#galerie">Zur Galerie</a></li>
+                <li><a href="{{ '/' | url }}#aktuelles">Aktuelle Ausstellungen</a></li>
+                <li><a href="{{ '/kontakt/' | url }}">Kontakt</a></li>
+            </ul>
+
+            <p>Wenn Sie einem Link von außerhalb gefolgt sind, freue ich mich über einen kurzen Hinweis an <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+
+        </div>
+    </div>
+</section>

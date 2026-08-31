@@ -9,7 +9,11 @@
   /* Colors */
   --color-primary: #000;
   --color-secondary: #fff;
-  --color-tint: #ff1493;
+
+  /* Abgedunkeltes Pink. #ff1493 erreichte auf Weiß nur 3,64:1 und verfehlte
+     damit WCAG AA (4,5:1) für Fließtext. Gleicher Farbton, jetzt 4,80:1 auf
+     Weiß und 4,52:1 auf --color-background-alt (Footer, jede zweite Sektion). */
+  --color-tint: #de0078;
   --color-accent: var(--color-tint);
   --color-text: #333;
   --color-text-light: #666;

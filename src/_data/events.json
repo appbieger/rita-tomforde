@@ -1,26 +1,6 @@
 {
   "events": [
     {
-      "id": "event-3",
-      "title": "7. und 8. November 2026: Kunsthandwerkermarkt Hemmoor",
-      "location": {
-        "name": "Kunsthandwerkermarkt Hemmoor",
-        "address": "An der Pferdebahn 55, 21745 Hemmoor",
-        "mapUrl": "https://maps.google.com/?q=An+der+Pferdebahn+55%2C+21745+Hemmoor"
-      },
-      "schedule": [
-        {
-          "label": "Samstag, 07.11.2026",
-          "time": "13-18 Uhr"
-        },
-        {
-          "label": "Sonntag, 08.11.2026",
-          "time": "11-17 Uhr"
-        }
-      ],
-      "hasFlyer": false
-    },
-    {
       "id": "event-4",
       "title": "4. Oktober bis 14. November 2027: Einzelausstellung im Café im Goebenhaus",
       "location": {
@@ -56,6 +36,26 @@
         "image": "/images/site/flyer/kultur-pop-up_stade_2026.jpg",
         "alt": "Flyer für den Kultur-Pop-up-Store in Stade März 2026"
       }
+    },
+    {
+      "id": "event-3",
+      "title": "7. und 8. November 2026: Kunsthandwerkermarkt Hemmoor",
+      "location": {
+        "name": "Kunsthandwerkermarkt Hemmoor",
+        "address": "An der Pferdebahn 55, 21745 Hemmoor",
+        "mapUrl": "https://maps.google.com/?q=An+der+Pferdebahn+55%2C+21745+Hemmoor"
+      },
+      "schedule": [
+        {
+          "label": "Samstag, 07.11.2026",
+          "time": "13-18 Uhr"
+        },
+        {
+          "label": "Sonntag, 08.11.2026",
+          "time": "11-17 Uhr"
+        }
+      ],
+      "hasFlyer": false
     }
   ]
 }
